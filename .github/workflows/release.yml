@@ -19,14 +19,14 @@ jobs:
         run: |
           mkdir -p dist
           curl -fsSL -o dist/Mizuki-To-Do-0.3.9.apk https://todo.noidea.fun/downloads/Mizuki-To-Do-0.3.9.apk
-          curl -fsSL -o "dist/Mizuki To Do_0.2.18_x64-setup.exe" https://todo.noidea.fun/downloads/Mizuki-To-Do-0.2.18_x64-setup.exe
-          curl -fsSL -o "dist/Mizuki To Do_0.2.18_x64_en-US.msi" https://todo.noidea.fun/downloads/Mizuki-To-Do-0.2.18_x64_en-US.msi
+          curl -fsSL -o "dist/Mizuki To Do_0.2.19_x64-setup.exe" https://todo.noidea.fun/downloads/Mizuki-To-Do-0.2.19_x64-setup.exe
+          curl -fsSL -o "dist/Mizuki To Do_0.2.19_x64_en-US.msi" https://todo.noidea.fun/downloads/Mizuki-To-Do-0.2.19_x64_en-US.msi
 
       - name: Verify checksums
         run: |
           echo "9ac1dd9f677c64117065ad32be2e18e2734758bdb43723b5f34f7b1b16fb44ce  dist/Mizuki-To-Do-0.3.9.apk" | sha256sum -c -
-          echo "e3c5a8303673552ab1b930c1106d3eaafa3ce6e59216e2c0fb666c937e29e3c5  dist/Mizuki To Do_0.2.18_x64-setup.exe" | sha256sum -c -
-          echo "afff04455a7ebff95698bdaea5c9821d6d973c35e76ba0537dd9a2f7bf396bdf  dist/Mizuki To Do_0.2.18_x64_en-US.msi" | sha256sum -c -
+          echo "14de378f5f58f4fe79ba6c63948da06f89bd7f7a70959b04658beed7451ed22c  dist/Mizuki To Do_0.2.19_x64-setup.exe" | sha256sum -c -
+          echo "95fb53ddc010a7a3196d6f3d25d3718f232c4390afd32621a4db5a594f7bd101  dist/Mizuki To Do_0.2.19_x64_en-US.msi" | sha256sum -c -
 
       - name: Create GitHub release
         env:
@@ -35,8 +35,8 @@ jobs:
         run: |
           gh release create "${GITHUB_REF_NAME}" \
             --verify-tag \
-            --title "Mizuki To Do 0.3.9 / 0.2.18" \
+            --title "Mizuki To Do 0.3.9 / 0.2.19" \
             --notes-file .github/release-notes.md \
             dist/Mizuki-To-Do-0.3.9.apk \
-            "dist/Mizuki To Do_0.2.18_x64-setup.exe" \
-            "dist/Mizuki To Do_0.2.18_x64_en-US.msi"
+            "dist/Mizuki To Do_0.2.19_x64-setup.exe" \
+            "dist/Mizuki To Do_0.2.19_x64_en-US.msi"
