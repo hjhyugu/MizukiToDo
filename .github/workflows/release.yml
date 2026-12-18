@@ -1,0 +1,39 @@
+name: Publish release assets
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download installers from official site
+        run: |
+          mkdir -p dist
+          curl -fsSL -o dist/Mizuki-To-Do-0.3.9.apk https://todo.noidea.fun/downloads/Mizuki-To-Do-0.3.9.apk
+          curl -fsSL -o "dist/Mizuki To Do_0.2.16_x64-setup.exe" https://todo.noidea.fun/downloads/Mizuki-To-Do-0.2.16_x64-setup.exe
+          curl -fsSL -o "dist/Mizuki To Do_0.2.16_x64_en-US.msi" https://todo.noidea.fun/downloads/Mizuki-To-Do-0.2.16_x64_en-US.msi
+
+      - name: Verify checksums
+        run: |
+          echo "9ac1dd9f677c64117065ad32be2e18e2734758bdb43723b5f34f7b1b16fb44ce  dist/Mizuki-To-Do-0.3.9.apk" | sha256sum -c -
+          echo "b93728a55e4336587880201b9f4e8051d211ab6946b22223a614a6b81ccddcfe  dist/Mizuki To Do_0.2.16_x64-setup.exe" | sha256sum -c -
+          echo "9732860d663f6260533edb228bad55a6622187f5ac32ffb2e5212caff49e6b47  dist/Mizuki To Do_0.2.16_x64_en-US.msi" | sha256sum -c -
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --verify-tag \
+            --title "Mizuki To Do 0.3.9 / 0.2.16" \
+            --notes-file .github/release-notes.md \
+            dist/Mizuki-To-Do-0.3.9.apk \
+            "dist/Mizuki To Do_0.2.16_x64-setup.exe" \
+            "dist/Mizuki To Do_0.2.16_x64_en-US.msi"
